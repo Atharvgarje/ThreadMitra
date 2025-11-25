@@ -3,6 +3,8 @@ package com.tailor.app.controller;
 import com.tailor.app.dto.request.WorkerRequest;
 import com.tailor.app.dto.response.WorkerResponse;
 import com.tailor.app.service.WorkerService;
+
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +19,7 @@ public class WorkerController {
     private final WorkerService workerService;
 
     @PostMapping
-    public ResponseEntity<WorkerResponse> create(@RequestBody WorkerRequest request) {
+    public ResponseEntity<WorkerResponse> create(@RequestBody @Valid WorkerRequest request) {
         return ResponseEntity.status(201).body(workerService.create(request));
     }
 
@@ -32,7 +34,7 @@ public class WorkerController {
     }
     
     @PutMapping("/{id}")
-    public ResponseEntity<WorkerResponse> update(@PathVariable Long id, @RequestBody WorkerRequest request) {
+    public ResponseEntity<WorkerResponse> update(@PathVariable Long id, @RequestBody @Valid WorkerRequest request) {
         return ResponseEntity.ok(workerService.update(id, request));
     }
 

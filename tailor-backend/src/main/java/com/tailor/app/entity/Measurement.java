@@ -5,7 +5,13 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "measurements")
+@Table(
+	    name = "measurements",
+	    indexes = {
+	        @Index(name = "idx_measurement_itemType", columnList = "itemType")
+	    }
+	)
+
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Measurement {
 

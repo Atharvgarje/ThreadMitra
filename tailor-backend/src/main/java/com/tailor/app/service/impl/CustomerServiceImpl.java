@@ -47,14 +47,47 @@ public class CustomerServiceImpl implements CustomerService {
         Customer existing = customerRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Customer not found"));
 
-        // Update fields (we replace values — if you want partial updates, check nulls)
-        existing.setName(request.getName());
-        existing.setPhone(request.getPhone());
-        existing.setAddress(request.getAddress());
+        // === SAFEGUARDS ===
+
+        if (request.getName() == null || request.getName().trim().isEmpty()) {
+            throw new IllegalArgumentException("Customer name cannot be empty");
+        }
+
+        if (request.getPhone() == null || !request.getPhone().matches("\\d{10}")) {
+            throw new IllegalArgumentException("Phone number must be 10 digits");
+        }
+
+        if (request.getAddress() == null || request.getAddress().trim().isEmpty()) {
+            throw new IllegalArgumentException("Address cannot be empty");
+        }
+
+        // Only update if changed (optional but professional)
+        boolean changed = false;
+
+        if (!existing.getName().equals(request.getName())) {
+            existing.setName(request.getName());
+            changed = true;
+        }
+
+        if (!existing.getPhone().equals(request.getPhone())) {
+            existing.setPhone(request.getPhone());
+            changed = true;
+        }
+
+        if (!existing.getAddress().equals(request.getAddress())) {
+            existing.setAddress(request.getAddress());
+            changed = true;
+        }
+
+        if (!changed) {
+            // No changes, no SQL hit
+            return customerMapper.toResponse(existing);
+        }
 
         Customer saved = customerRepository.save(existing);
         return customerMapper.toResponse(saved);
     }
+
 
     @Override
     public void delete(Long id) {

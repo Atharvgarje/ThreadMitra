@@ -2,6 +2,8 @@ package com.tailor.app.controller;
 
 import com.tailor.app.dto.response.BillResponse;
 import com.tailor.app.service.BillService;
+
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -16,7 +18,7 @@ public class BillController {
     private final BillService billService;
 
     @PostMapping("/{orderId}")
-    public ResponseEntity<BillResponse> generate(@PathVariable Long orderId) {
+    public ResponseEntity<BillResponse> generate(@PathVariable @Valid Long orderId) {
         return ResponseEntity.status(201).body(billService.generateBill(orderId));
     }
 

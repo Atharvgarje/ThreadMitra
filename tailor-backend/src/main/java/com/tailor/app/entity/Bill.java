@@ -5,7 +5,15 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "bills", uniqueConstraints = @UniqueConstraint(columnNames = {"order_id"}))
+@Table(
+	    name = "bills",
+	    uniqueConstraints = @UniqueConstraint(columnNames = {"order_id"}),
+	    indexes = {
+	        @Index(name = "idx_bill_order", columnList = "order_id"),
+	        @Index(name = "idx_bill_number", columnList = "billNumber")
+	    }
+	)
+
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Bill {
 

@@ -5,7 +5,11 @@ import com.tailor.app.dto.request.OrderStatusUpdateRequest;
 import com.tailor.app.dto.request.WorkerAssignRequest;
 import com.tailor.app.dto.response.OrderResponse;
 import com.tailor.app.service.OrderService;
+
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +23,7 @@ public class OrderController {
     private final OrderService orderService;
 
     @PostMapping
-    public ResponseEntity<OrderResponse> create(@RequestBody OrderRequest request) {
+    public ResponseEntity<OrderResponse> create(@RequestBody @Valid OrderRequest request) {
         return ResponseEntity.status(201).body(orderService.create(request));
     }
 
@@ -39,6 +43,14 @@ public class OrderController {
         return ResponseEntity.ok(orderService.getAll());
     }
 
+    @GetMapping("/paged")
+    public ResponseEntity<Page<OrderResponse>> getPaged(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        return ResponseEntity.ok(orderService.getAllPaged(page, size));
+    }
+
+    
     @PutMapping("/status/{id}")
     public ResponseEntity<OrderResponse> updateStatus(
             @PathVariable Long id,
@@ -50,13 +62,13 @@ public class OrderController {
     @PutMapping("/assign/{id}")
     public ResponseEntity<OrderResponse> assignWorker(
             @PathVariable Long id,
-            @RequestBody WorkerAssignRequest request
+            @RequestBody @Valid WorkerAssignRequest request
     ) {
         return ResponseEntity.ok(orderService.assignWorker(id, request));
     }
     
     @PutMapping("/{id}")
-    public ResponseEntity<OrderResponse> update(@PathVariable Long id, @RequestBody OrderRequest request) {
+    public ResponseEntity<OrderResponse> update(@PathVariable Long id, @RequestBody @Valid OrderRequest request) {
         return ResponseEntity.ok(orderService.update(id, request));
     }
 

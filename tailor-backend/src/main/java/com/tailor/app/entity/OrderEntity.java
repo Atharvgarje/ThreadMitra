@@ -6,7 +6,17 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "orders")
+@Table(
+	    name = "orders",
+	    indexes = {
+	        @Index(name = "idx_order_status", columnList = "status"),
+	        @Index(name = "idx_order_customer", columnList = "customer_id"),
+	        @Index(name = "idx_order_worker", columnList = "worker_id"),
+	        @Index(name = "idx_order_delivery", columnList = "deliveryDate"),
+	        @Index(name = "idx_order_created", columnList = "createdAt")
+	    }
+	)
+
 @Getter @Setter
 @NoArgsConstructor @AllArgsConstructor @Builder
 public class OrderEntity {
@@ -25,13 +35,18 @@ public class OrderEntity {
     @JoinColumn(name = "measurement_id")
     private Measurement measurement;
 
-    private String itemType;   
+    @Column(nullable = false)
+    private String itemType;
 
+    @Column(nullable = false)
     private Double price;
 
+    @Column(nullable = false)
     private Double advance;
 
+    @Column(nullable = false)
     private Double balance;
+
 
     private LocalDate deliveryDate;
 

@@ -7,6 +7,8 @@ import com.tailor.app.dto.response.OrderResponse;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+
 public interface OrderService {
 
     OrderResponse create(OrderRequest request);
@@ -23,4 +25,6 @@ public interface OrderService {
 
     void delete(Long id);
     public List<OrderResponse> getOrdersByStatus(String status);
+    Page<OrderResponse> getAllPaged(int page, int size);
+
 }

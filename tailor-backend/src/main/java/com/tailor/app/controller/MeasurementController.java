@@ -3,6 +3,8 @@ package com.tailor.app.controller;
 import com.tailor.app.dto.request.MeasurementRequest;
 import com.tailor.app.dto.response.MeasurementResponse;
 import com.tailor.app.service.MeasurementService;
+
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,7 +19,7 @@ public class MeasurementController {
     private final MeasurementService measurementService;
 
     @PostMapping
-    public ResponseEntity<MeasurementResponse> create(@RequestBody MeasurementRequest request) {
+    public ResponseEntity<MeasurementResponse> create(@RequestBody @Valid MeasurementRequest request) {
         return ResponseEntity.status(201).body(measurementService.create(request));
     }
 
@@ -32,7 +34,7 @@ public class MeasurementController {
     }
     
     @PutMapping("/{id}")
-    public ResponseEntity<MeasurementResponse> update(@PathVariable Long id, @RequestBody MeasurementRequest request) {
+    public ResponseEntity<MeasurementResponse> update(@PathVariable Long id, @RequestBody @Valid MeasurementRequest request) {
         return ResponseEntity.ok(measurementService.update(id, request));
     }
 

@@ -7,28 +7,15 @@ public class OrderResponse {
 
     private Long id;
 
-    private CustomerResponse customer;
-
-    private String customerName;
-    private String customerPhone;
-
     private String itemType;
-
     private Double price;
-
     private Double advance;
-
     private Double balance;
-
-    private String deliveryDate;
-
     private String status;
-
+    private String deliveryDate;
     private boolean urgent;
 
-    private Long workerId;
-
-    private String workerName;
-
-    private String createdAt;
+    private CustomerResponse customer;
+    private WorkerResponse worker;
 }
+

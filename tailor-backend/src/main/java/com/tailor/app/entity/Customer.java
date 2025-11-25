@@ -6,7 +6,14 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "customers")
+@Table(
+	    name = "customers",
+	    indexes = {
+	        @Index(name = "idx_customer_phone", columnList = "phone"),
+	        @Index(name = "idx_customer_name", columnList = "name")
+	    }
+	)
+
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Customer {
 
@@ -14,9 +21,12 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String name;
 
+    @Column(nullable = false, unique = true)
     private String phone;
+
 
     private String address;
 

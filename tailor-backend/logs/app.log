@@ -1,0 +1,5 @@
+2025-11-26 02:55:26 | INFO  | o.h.validator.internal.util.Version | HV000001: Hibernate Validator 9.0.1.Final
+2025-11-26 02:55:26 | INFO  | c.t.app.TailorBackendApplication | Starting TailorBackendApplication using Java 21.0.6 with PID 7352 (C:\Users\dell\git\ThreadMitra\tailor-backend\target\classes started by dell in C:\Users\dell\git\ThreadMitra\tailor-backend)
+2025-11-26 02:55:26 | INFO  | c.t.app.TailorBackendApplication | The following 1 profile is active: "dev"
+2025-11-26 02:55:27 | INFO  | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-11-26 02:55:27 | INFO  | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 92 ms. Found 5 JPA repository interfaces.

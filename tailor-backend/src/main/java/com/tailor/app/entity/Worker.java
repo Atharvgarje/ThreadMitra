@@ -4,7 +4,14 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "workers")
+@Table(
+	    name = "workers",
+	    indexes = {
+	        @Index(name = "idx_worker_name", columnList = "name"),
+	        @Index(name = "idx_worker_role", columnList = "role")
+	    }
+	)
+
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Worker {
 

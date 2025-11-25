@@ -1,7 +1,6 @@
 package com.tailor.app.service.impl;
 
 import com.tailor.app.exception.NotFoundException;
-
 import com.tailor.app.dto.request.WorkerRequest;
 import com.tailor.app.dto.response.WorkerResponse;
 import com.tailor.app.entity.Worker;
@@ -23,6 +22,9 @@ public class WorkerServiceImpl implements WorkerService {
 
     @Override
     public WorkerResponse create(WorkerRequest request) {
+
+        validateWorker(request);
+
         Worker entity = workerMapper.toEntity(request);
         Worker saved = workerRepository.save(entity);
         return workerMapper.toResponse(saved);
@@ -31,7 +33,7 @@ public class WorkerServiceImpl implements WorkerService {
     @Override
     public WorkerResponse getById(Long id) {
         Worker w = workerRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Worker not found"));
+                .orElseThrow(() -> new NotFoundException("Worker not found"));
         return workerMapper.toResponse(w);
     }
 
@@ -42,15 +44,18 @@ public class WorkerServiceImpl implements WorkerService {
                 .map(workerMapper::toResponse)
                 .collect(Collectors.toList());
     }
-    
+
     @Override
     public WorkerResponse update(Long id, WorkerRequest request) {
+
+        validateWorker(request);
+
         Worker w = workerRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Worker not found"));
 
-        w.setName(request.getName());
-        w.setPhone(request.getPhone());
-        w.setRole(request.getRole());
+        w.setName(request.getName().trim());
+        w.setPhone(request.getPhone().trim());
+        w.setRole(request.getRole().trim().toUpperCase());
 
         Worker saved = workerRepository.save(w);
         return workerMapper.toResponse(saved);
@@ -63,5 +68,29 @@ public class WorkerServiceImpl implements WorkerService {
         workerRepository.delete(w);
     }
 
-}
+    
+    /* =============================
+       SAFEGUARD & VALIDATION LOGIC
+       ============================= */
 
+    private void validateWorker(WorkerRequest request) {
+
+        if (request == null)
+            throw new IllegalArgumentException("Worker data cannot be null");
+
+        if (request.getName() == null || request.getName().trim().isEmpty())
+            throw new IllegalArgumentException("Worker name cannot be empty");
+
+        if (request.getPhone() == null || request.getPhone().trim().length() < 7)
+            throw new IllegalArgumentException("Invalid phone number");
+
+        if (request.getRole() == null || request.getRole().trim().isEmpty())
+            throw new IllegalArgumentException("Worker role cannot be empty");
+
+        String role = request.getRole().trim().toUpperCase();
+        if (!role.equals("CUTTING") &&
+            !role.equals("STITCHING") &&
+            !role.equals("BOTH"))
+            throw new IllegalArgumentException("Role must be CUTTING, STITCHING, or BOTH");
+    }
+}
