@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Create Order</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    /* small page-specific tweaks */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .order-grid { grid-template-columns: 1fr; }
+    }
+    .summary-card .kv { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #f0f0f0; }
+    .summary-card .kv:last-child{ border-bottom:none; }
+    .muted { color:#666; font-size:13px }
+    .small-note { font-size:13px; color:#666; margin-top:8px }
+  </style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-left">
+    <img src="../assets/logo.png" class="logo">
+    <span class="title">Tailor App</span>
+  </div>
+  <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+</header>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <img src="../assets/logo.png" class="sidebar-logo">
+        <h2>Tailor App</h2>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="../index.html">Home</a>
+        <a class="active" href="customers.html">Customers</a>
+        <a href="workers.html">Workers</a>
+        <a href="measurements.html">Measurements</a>
+        <a href="create-order.html">Create Order</a>
+        <a href="orders.html">Orders</a>
+        <a href="bill.html">Billing</a>
+    </nav>
+</aside>
+
+<main class="content">
+  <h1>Create Order</h1>
+
+  <div class="order-grid">
+
+    <!-- LEFT: Form -->
+    <div>
+      <div class="card">
+        <h2>Order Details</h2>
+
+        <div class="form-grid">
+          <select id="selCustomer"></select>
+          <select id="selMeasurement"></select>
+        </div>
+
+        <div class="form-grid">
+          <input id="itemType" placeholder="Item type (BLOUSE, KURTA, SHIRT...)" />
+          <input id="deliveryDate" type="date" />
+        </div>
+
+        <div class="form-grid">
+          <input id="price" type="number" placeholder="Price (INR)" />
+          <input id="advance" type="number" placeholder="Advance (INR)" />
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center; margin-top:8px">
+          <label style="display:flex; align-items:center; gap:8px">
+            <input id="urgent" type="checkbox" /> <span class="muted">Mark as urgent</span>
+          </label>
+
+          <label class="muted small-note">Assign worker (optional)</label>
+        </div>
+
+        <div class="form-grid" style="margin-top:12px">
+          <select id="selWorker">
+            <option value="">No worker assigned</option>
+          </select>
+          <div></div>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px;">
+          <button class="btn" onclick="createOrder()">Create Order</button>
+          <button class="btn" onclick="resetOrderForm()" style="background:#888">Reset</button>
+        </div>
+
+        <p class="small-note">Tip: use saved measurements for faster order creation.</p>
+      </div>
+
+      <!-- Measurement preview -->
+      <div class="card" id="measurementPreviewCard" style="margin-top:16px; display:none;">
+        <h3>Measurement Preview</h3>
+        <pre id="measurementPreview" style="white-space:pre-wrap; font-size:14px;"></pre>
+      </div>
+    </div>
+
+    <!-- RIGHT: Summary -->
+    <div>
+      <div class="card summary-card">
+        <h3>Order Summary</h3>
+        <div class="kv"><div class="muted">Customer</div><div id="sumCustomer">—</div></div>
+        <div class="kv"><div class="muted">Item</div><div id="sumItem">—</div></div>
+        <div class="kv"><div class="muted">Delivery</div><div id="sumDelivery">—</div></div>
+        <div class="kv"><div class="muted">Price</div><div id="sumPrice">0</div></div>
+        <div class="kv"><div class="muted">Advance</div><div id="sumAdvance">0</div></div>
+        <div class="kv"><div class="muted">Balance</div><div id="sumBalance">0</div></div>
+        <div class="kv"><div class="muted">Urgent</div><div id="sumUrgent">No</div></div>
+        <div style="margin-top:10px">
+          <button class="btn" onclick="previewAndCreate()">Preview & Create</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Quick Actions</h3>
+        <button class="btn" onclick="window.location.href='orders.html'">View Orders</button>
+        <button class="btn" style="background:#444" onclick="window.location.href='measurements.html'">Manage Measurements</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="../js/ui.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/create-order.js"></script>
+</body>
+</html>

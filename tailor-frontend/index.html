@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tailor Dashboard</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <!-- MOBILE TOP NAV -->
+    <header class="topnav">
+        <div class="topnav-left">
+            <img src="assets/logo.png" class="logo">
+            <span class="title">Tailor App</span>
+        </div>
+
+        <div class="menu-btn" onclick="toggleSidebar()">
+            ☰
+        </div>
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/logo.png" class="sidebar-logo">
+            <h2>Tailor App</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="pages/dashboard.html">Dashboard</a>
+            <a href="pages/customers.html">Customers</a>
+            <a href="pages/workers.html">Workers</a>
+            <a href="pages/measurements.html">Measurements</a>
+            <a href="pages/create-order.html">Create Order</a>
+            <a href="pages/orders.html">Orders</a>
+            <a href="pages/bill.html">Billing</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+        <h1>Welcome to Tailor Management System</h1>
+        <p>Select a section from the sidebar.</p>
+    </main>
+
+<script src="js/ui.js"></script>
+</body>
+</html>

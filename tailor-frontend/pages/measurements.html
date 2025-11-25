@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Measurements</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <style>
+        .json-box {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-family: monospace;
+            resize: vertical;
+        }
+
+        .preview-card {
+            background: #f4f4f4;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<header class="topnav">
+    <div class="topnav-left">
+        <span class="title">Tailor App</span>
+    </div>
+    <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+</header>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <img src="../assets/logo.png" class="sidebar-logo">
+        <h2>Tailor App</h2>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="../index.html">Home</a>
+        <a class="active" href="customers.html">Customers</a>
+        <a href="workers.html">Workers</a>
+        <a href="measurements.html">Measurements</a>
+        <a href="create-order.html">Create Order</a>
+        <a href="orders.html">Orders</a>
+        <a href="bill.html">Billing</a>
+    </nav>
+</aside>
+
+<main class="content">
+
+    <h1>Measurements</h1>
+
+    <div class="card">
+        <h2>Add / Edit Measurement</h2>
+
+        <input id="mId" type="hidden">
+
+        <label>Item Type</label>
+        <input id="mItemType" class="input" placeholder="Blouse / Kurta / Pant">
+
+        <label>Measurement JSON</label>
+        <textarea id="mJson" class="json-box" placeholder='{"neck": 12, "waist": 30}'></textarea>
+
+        <button class="btn" onclick="previewJson()">Preview JSON</button>
+        <button class="btn primary" onclick="saveMeasurement()">Save</button>
+        <button class="btn danger" onclick="resetForm()">Clear</button>
+
+        <div id="previewCard" class="preview-card">
+            <pre id="previewJson"></pre>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>All Measurements</h2>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Item</th>
+                    <th>Fields</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="mTable"></tbody>
+        </table>
+    </div>
+
+</main>
+
+<script src="../js/api.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/measurements.js"></script>
+
+</body>
+</html>

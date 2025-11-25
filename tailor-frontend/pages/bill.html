@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Billing</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <style>
+    .card { padding:16px; border-radius:8px; margin-bottom:16px; }
+    .invoice { max-width:800px; margin:0 auto; background:#fff; padding:20px; }
+    .actions { display:flex; gap:8px; margin-top:12px; }
+    .bill-meta { display:flex; gap:20px; }
+    .print-btn { margin-left:auto; }
+    pre.json { background:#f6f6f6; padding:8px; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-left">
+      <span class="title">Tailor App</span>
+    </div>
+  </header>
+
+  
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <img src="../assets/logo.png" class="sidebar-logo">
+        <h2>Tailor App</h2>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="../index.html">Home</a>
+        <a class="active" href="customers.html">Customers</a>
+        <a href="workers.html">Workers</a>
+        <a href="measurements.html">Measurements</a>
+        <a href="create-order.html">Create Order</a>
+        <a href="orders.html">Orders</a>
+        <a href="bill.html">Billing</a>
+    </nav>
+</aside>
+
+  <main class="content">
+    <div class="card">
+      <h2>Generate Bill</h2>
+      <label>Order ID</label>
+      <input id="orderId" class="input" placeholder="Enter order id or select..." />
+      <button class="btn" onclick="loadOrder()">Load Order</button>
+      <button class="btn" onclick="createBill()">Generate Bill</button>
+      <button class="btn" onclick="fetchPdf()">Download PDF</button>
+    </div>
+
+    <div id="invoiceContainer" class="invoice" style="display:none;">
+      <div style="display:flex;align-items:center;">
+        <h3>Tailor Shop Invoice</h3>
+        <div style="margin-left:auto">
+          <strong id="billNumber"></strong><br/>
+          <small id="billDate"></small>
+        </div>
+      </div>
+
+      <div class="bill-meta">
+        <div>
+          <div><strong>Customer</strong></div>
+          <div id="custName"></div>
+          <div id="custPhone"></div>
+          <div id="custAddress"></div>
+        </div>
+
+        <div style="margin-left:auto;">
+          <div><strong>Order</strong></div>
+          <div>Order ID: <span id="orderIdView"></span></div>
+          <div>Item: <span id="itemType"></span></div>
+          <div>Delivery: <span id="delivery"></span></div>
+        </div>
+      </div>
+
+      <hr/>
+
+      <table style="width:100%">
+        <thead>
+          <tr><th>Desc</th><th style="text-align:right">Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Price</td>
+            <td style="text-align:right" id="priceCell"></td>
+          </tr>
+          <tr>
+            <td>Advance</td>
+            <td style="text-align:right" id="advanceCell"></td>
+          </tr>
+          <tr>
+            <td><strong>Balance</strong></td>
+            <td style="text-align:right" id="balanceCell"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="actions">
+        <button class="btn" onclick="window.print()">Print</button>
+        <button class="btn primary" onclick="fetchPdf()">Download PDF</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/bill.js"></script>
+</body>
+</html>

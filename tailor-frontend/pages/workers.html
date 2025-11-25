@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workers</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+
+<header class="topnav">
+    <div class="topnav-left">
+        <img src="../assets/logo.png" class="logo">
+        <span class="title">Tailor App</span>
+    </div>
+    <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+</header>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <img src="../assets/logo.png" class="sidebar-logo">
+        <h2>Tailor App</h2>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="../index.html">Home</a>
+        <a class="active" href="customers.html">Customers</a>
+        <a href="workers.html">Workers</a>
+        <a href="measurements.html">Measurements</a>
+        <a href="create-order.html">Create Order</a>
+        <a href="orders.html">Orders</a>
+        <a href="bill.html">Billing</a>
+    </nav>
+</aside>
+
+<main class="content">
+
+    <h1>Workers</h1>
+
+    <div class="card">
+        <h2>Add / Edit Worker</h2>
+
+        <div class="form-grid">
+            <input type="text" id="wname" placeholder="Worker Name">
+            <input type="text" id="wphone" placeholder="Worker Phone">
+            <select id="wrole">
+                <option value="">Select Role</option>
+                <option value="CUTTING">CUTTING</option>
+                <option value="STITCHING">STITCHING</option>
+                <option value="BOTH">BOTH</option>
+            </select>
+        </div>
+
+        <button class="btn" onclick="saveOrAddWorker()">Add Worker</button>
+    </div>
+
+    <div class="card">
+        <h2>Workers List</h2>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th><th>Name</th><th>Phone</th><th>Role</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="workerTable"></tbody>
+        </table>
+    </div>
+
+</main>
+
+<script src="../js/ui.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/workers.js"></script>
+
+</body>
+</html>

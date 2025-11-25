@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customers</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+
+<header class="topnav">
+    <div class="topnav-left">
+        <img src="../assets/logo.png" class="logo">
+        <span class="title">Tailor App</span>
+    </div>
+    <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+</header>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <img src="../assets/logo.png" class="sidebar-logo">
+        <h2>Tailor App</h2>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="../index.html">Home</a>
+        <a class="active" href="customers.html">Customers</a>
+        <a href="workers.html">Workers</a>
+        <a href="measurements.html">Measurements</a>
+        <a href="create-order.html">Create Order</a>
+        <a href="orders.html">Orders</a>
+        <a href="bill.html">Billing</a>
+    </nav>
+</aside>
+
+<main class="content">
+    <h1>Customers</h1>
+
+    <div class="card">
+        <h2>Add / Edit Customer</h2>
+
+        <div class="form-grid">
+            <input type="text" id="cname" placeholder="Customer Name">
+            <input type="text" id="cphone" placeholder="Phone Number">
+            <input type="text" id="caddress" placeholder="Address">
+        </div>
+
+        <button class="btn" onclick="saveOrAddCustomer()">Add Customer</button>
+    </div>
+
+    <div class="card">
+        <h2>Customer List</h2>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th><th>Name</th><th>Phone</th><th>Address</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="customerTable"></tbody>
+        </table>
+    </div>
+</main>
+
+<script src="../js/ui.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/customers.js"></script>
+
+</body>
+</html>
